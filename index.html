@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+        content="width=device-width, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0, user-scalable=no">
+
+    <title>Hamburger shop</title>
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500&family=Playwrite+NZ:wght@100..400&display=swap"
+        rel="stylesheet">
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="assets/css/common.css">
+    <link rel="stylesheet" href="assets/css/style.css">
+
+    <!-- Favicon -->
+    <link rel="icon" href="./assets/images/favicon.ico?v=2" type="image/x-icon">
+
+    <!-- Scripts -->
+    <script src="assets/js/data.js" defer></script>
+    <script src="assets/js/main.js" defer></script>
+</head>
+
+<body>
+
+    <div class="window">
+        <!-- タブバー -->
+        <div class="title-bar">
+            <div class="tabs-container" id="tabs-container">
+                <!-- ハンバーガータブ -->
+                <div class="tab active" data-category="burger">
+                    <div class="tab-content">
+                        <span class="tab-title">ハンバーガー</span>
+                    </div>
+                </div>
+                <div class="tab-step">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" fill="currentColor"
+                        viewBox="0 0 16 16">
+                        <path fill-rule="evenodd"
+                            d="M1 8a.5.5 0 0 1 .5-.5h11.793l-3.147-3.146a.5.5 0 0 1 .708-.708l4 4a.5.5 0 0 1 0 .708l-4 4a.5.5 0 0 1-.708-.708L13.293 8.5H1.5A.5.5 0 0 1 1 8" />
+                    </svg>
+                </div>
+                <div class="tab" data-category="side">
+                    <div class="tab-content">
+                        <span class="tab-title">サイド</span>
+                    </div>
+                </div>
+                <div class="tab-step">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" fill="currentColor"
+                        viewBox="0 0 16 16">
+                        <path fill-rule="evenodd"
+                            d="M1 8a.5.5 0 0 1 .5-.5h11.793l-3.147-3.146a.5.5 0 0 1 .708-.708l4 4a.5.5 0 0 1 0 .708l-4 4a.5.5 0 0 1-.708-.708L13.293 8.5H1.5A.5.5 0 0 1 1 8" />
+                    </svg>
+                </div>
+                <div class="tab" data-category="drink">
+                    <div class="tab-content">
+                        <span class="tab-title">ドリンク</span>
+                    </div>
+                </div>
+                <div class="tab-step">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" fill="currentColor"
+                        viewBox="0 0 16 16">
+                        <path fill-rule="evenodd"
+                            d="M1 8a.5.5 0 0 1 .5-.5h11.793l-3.147-3.146a.5.5 0 0 1 .708-.708l4 4a.5.5 0 0 1 0 .708l-4 4a.5.5 0 0 1-.708-.708L13.293 8.5H1.5A.5.5 0 0 1 1 8" />
+                    </svg>
+                </div>
+                <div class="tab" data-category="dessert">
+                    <div class="tab-content">
+                        <span class="tab-title">デザート</span>
+                    </div>
+                </div>
+                <div class="tab-step">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" fill="currentColor"
+                        viewBox="0 0 16 16">
+                        <path fill-rule="evenodd"
+                            d="M1 8a.5.5 0 0 1 .5-.5h11.793l-3.147-3.146a.5.5 0 0 1 .708-.708l4 4a.5.5 0 0 1 0 .708l-4 4a.5.5 0 0 1-.708-.708L13.293 8.5H1.5A.5.5 0 0 1 1 8" />
+                    </svg>
+                </div>
+                <button class="order-next-btn" id="header-order-btn">注文へ</button>
+            </div>
+
+            <div class="header-actions">
+                <button class="header-btn" id="call-staff-btn">店員を呼ぶ</button>
+                <button class="header-btn" id="order-history-btn">注文履歴</button>
+                <button class="header-btn primary" id="checkout-bill-btn">お会計</button>
+            </div>
+        </div>
+
+        <!-- メインコンテンツ -->
+        <div class="main-content">
+
+            <div class="customize-section" id="customize-section">
+                <div class="customize-info">
+                    <h2>自分だけのハンバーガーを作る</h2>
+                    <p>好きな具材を組み合わせて、あなただけのオリジナルバーガーを完成させよう！</p>
+                    <button class="customize-btn" id="customize-btn">カスタマイズする</button>
+                </div>
+                <div class="customize-visual">
+                    <div class="tablet-screen">
+                        <video src="./assets/videos/custom_burger_experience.mp4" autoplay loop muted
+                            playsinline></video>
+                    </div>
+                </div>
+            </div>
+
+            <div class="prebuilt-section" id="prebuilt-section">
+                <h3 id="category-title">ハンバーガー</h3>
+                <div class="food-list-wrapper">
+                    <button class="scroll-arrow left-arrow" id="scroll-left-btn">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="currentColor"
+                            viewBox="0 0 16 16">
+                            <path fill-rule="evenodd"
+                                d="M11.354 1.646a.5.5 0 0 1 0 .708L5.707 8l5.647 5.646a.5.5 0 0 1-.708.708l-6-6a.5.5 0 0 1 0-.708l6-6a.5.5 0 0 1 .708 0z" />
+                        </svg>
+                    </button>
+                    <div class="food-list" id="food-list">
+                        <!-- JSで動的処理 -->
+                    </div>
+                    <button class="scroll-arrow right-arrow" id="scroll-right-btn">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="currentColor"
+                            viewBox="0 0 16 16">
+                            <path fill-rule="evenodd"
+                                d="M4.646 1.646a.5.5 0 0 1 .708 0l6 6a.5.5 0 0 1 0 .708l-6 6a.5.5 0 0 1-.708-.708L10.293 8 4.646 2.354a.5.5 0 0 1 0-.708z" />
+                        </svg>
+                    </button>
+                </div>
+            </div>
+            <!-- フッター -->
+            <footer class="footer">
+                <p class="copyright" id="copyright-text"></p>
+            </footer>
+        </div>
+    </div>
+
+
+    <!-- ポップアップ画面 -->
+
+    <!-- 完成形バーガー詳細ポップアップ (Modal) -->
+    <div class="modal-overlay" id="modal-overlay">
+        <div class="modal-content">
+            <button class="modal-close" id="modal-close">×</button>
+            <div class="modal-left">
+                <h2 class="modal-title" id="m-title">Burger Name</h2>
+                <p class="modal-desc" id="m-desc">Description</p>
+                <div class="modal-ingredients" id="m-ingredients">Ingredients</div>
+                <div class="modal-action-row">
+                    <div class="modal-price" id="m-price">¥0</div>
+                    <button class="add-to-tray-btn" id="add-to-tray-btn">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="currentColor"
+                            viewBox="0 0 16 16">
+                            <path
+                                d="M0 1.5A.5.5 0 0 1 .5 1H2a.5.5 0 0 1 .485.379L2.89 3H14.5a.5.5 0 0 1 .491.592l-1.5 8A.5.5 0 0 1 13 12H4a.5.5 0 0 1-.491-.408L2.01 3.607 1.61 2H.5a.5.5 0 0 1-.5-.5z" />
+                        </svg>
+                        トレイに追加
+                    </button>
+                </div>
+            </div>
+            <div class="modal-right">
+                <div class="video-container">
+                    <img id="m-image" src="" alt="Burger">
+                    <video id="m-video" src="" muted playsinline loop></video>
+                </div>
+                <div class="slider-container" id="m-slider-container">
+                    <label>スライダーを動かして360°チェック！</label>
+                    <input type="range" id="m-slider" min="0" max="100" value="0">
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 常駐トレイ (カート) UI -->
+    <div class="tray-container" id="tray-container">
+        <div class="tray-warning" id="tray-warning">ご注文が完了していません！</div>
+        <div class="tray-base" id="tray-base">
+            <div class="tray-item-stack" id="tray-stack">
+                <!-- ミニ画像が追加されます -->
+            </div>
+        </div>
+    </div>
+
+    <!-- カート詳細ポップアップ -->
+    <div class="cart-overlay" id="cart-overlay">
+        <div class="cart-modal">
+            <button class="modal-close" id="cart-close">×</button>
+            <div class="cart-header">
+                <h2>あなたのトレイ</h2>
+            </div>
+            <div class="cart-list" id="cart-list">
+                <!-- カートアイテム -->
+            </div>
+            <div class="cart-footer">
+                <div class="cart-total">
+                    合計金額 <span class="cart-total-amount" id="cart-total-amount">¥0</span>
+                </div>
+                <button class="checkout-btn" id="checkout-btn">注文する</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- カスタムバーガーポップアップ -->
+    <div class="custom-modal-overlay" id="custom-burger-modal">
+        <div class="custom-modal-content">
+            <button class="modal-close" id="custom-modal-close">×</button>
+
+            <div class="custom-modal-left" id="custom-build-canvas">
+                <div class="custom-canvas-header">
+                    <h2>オリジナルバーガー</h2>
+                </div>
+                <div class="custom-plate"></div>
+                <!-- ここにドロップされたパーツが下から積み上がります -->
+                <div class="custom-stack-container" id="custom-stack-container"></div>
+            </div>
+
+            <div class="custom-modal-right">
+                <!-- ステップタブ -->
+                <div class="custom-step-tabs">
+                    <div class="custom-step-tab active" data-step="patty">パティ</div>
+                    <div class="custom-step-tab" data-step="veg">野菜</div>
+                    <div class="custom-step-tab" data-step="cheese">チーズ</div>
+                    <div class="custom-step-tab" data-step="sauce">ソース</div>
+                    <div style="width: 50px;"></div>
+                </div>
+
+                <!-- 具材リスト -->
+                <div class="custom-ingredients-panel" id="custom-ingredients-panel">
+                    <!-- JSで動的に追加されます -->
+                </div>
+
+                <!-- フッター (金額とカート追加) -->
+                <div class="custom-modal-footer">
+                    <div class="custom-total-section">
+                        <span class="custom-total-label">現在のお会計</span>
+                        <span class="custom-total-price" id="custom-total-price">¥0</span>
+                    </div>
+                    <button class="custom-order-button disabled-grayscale" id="custom-add-to-cart-btn">トレイに追加</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- カスタムバーガー閉じる警告モーダル -->
+    <div class="warning-modal-overlay" id="custom-close-warning">
+        <div class="warning-modal-content">
+            <h3>確認</h3>
+            <p>カスタマイズ中の内容が消えてしまいますが、戻りますか？</p>
+            <div class="warning-modal-actions">
+                <button class="warning-btn cancel" id="warning-cancel-btn">キャンセル</button>
+                <button class="warning-btn confirm" id="warning-confirm-btn">戻る（破棄）</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 店員を呼ぶ モーダル -->
+    <div class="warning-modal-overlay" id="call-staff-modal">
+        <div class="warning-modal-content" id="call-staff-confirm-view">
+            <h3>店員を呼び出しますか？</h3>
+            <div class="warning-modal-actions">
+                <button class="warning-btn cancel" id="call-staff-cancel-btn">キャンセル</button>
+                <button class="warning-btn confirm" id="call-staff-confirm-btn">呼ぶ</button>
+            </div>
+        </div>
+        <div class="warning-modal-content" id="call-staff-loading-view" style="display: none;">
+            <h3>店員が参ります。少々お待ちください。</h3>
+            <div class="loading-spinner"></div>
+            <div class="warning-modal-actions" style="margin-top: 20px;">
+                <button class="warning-btn cancel" id="call-staff-close-btn">閉じる</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 注文履歴 モーダル -->
+    <div class="cart-overlay" id="order-history-modal">
+        <div class="cart-modal" style="max-width: 800px; width: 90%;">
+            <button class="modal-close" id="order-history-close">×</button>
+            <div class="cart-header">
+                <h2>注文履歴</h2>
+            </div>
+            <div class="order-list-header">
+                <span class="col-time">注文時間</span>
+                <span class="col-img">商品</span>
+                <span class="col-name">商品名</span>
+                <span class="col-price">価格</span>
+                <span class="col-qty">数量</span>
+                <span class="col-subtotal">小計</span>
+                <span class="col-status">ステータス</span>
+            </div>
+            <div class="cart-list" id="order-history-list" style="max-height: 50vh;">
+                <!-- 注文履歴アイテム -->
+            </div>
+            <div class="cart-footer">
+                <div class="cart-total">
+                    合計金額 <span class="cart-total-amount" id="order-history-total-amount">¥0</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- お会計 モーダル -->
+    <div class="cart-overlay" id="checkout-modal">
+        <div class="cart-modal" style="max-width: 800px; width: 90%;">
+            <button class="modal-close" id="checkout-close">×</button>
+            <div class="cart-header">
+                <h2>お会計</h2>
+            </div>
+            <div class="order-list-header">
+                <span class="col-img">商品</span>
+                <span class="col-name">商品名</span>
+                <span class="col-price">価格</span>
+                <span class="col-qty">数量</span>
+                <span class="col-subtotal">小計</span>
+                <span class="col-status">ステータス</span>
+            </div>
+            <div class="cart-list" id="checkout-list" style="max-height: 50vh;">
+                <!-- お会計アイテム -->
+            </div>
+            <div class="cart-footer">
+                <div class="cart-total">
+                    合計金額 <span class="cart-total-amount" id="checkout-total-amount">¥0</span>
+                </div>
+                <button class="checkout-btn" id="final-checkout-btn">お会計を確定する</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 注文完了アニメーション モーダル -->
+    <div id="successOverlay" class="success-overlay">
+        <div id="successModalContent" class="success-modal">
+            <div style="width: 128px; height: 128px; margin-bottom: 24px;">
+                <svg id="checkSvg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 52 52"
+                    style="width: 100%; height: 100%;">
+                    <circle id="checkCircle" class="checkmark-circle" cx="26" cy="26" r="24" />
+                    <path id="checkPath" class="checkmark-check" d="M16 27 l7 7 l14 -15" />
+                </svg>
+            </div>
+            <h3>ご注文を承りました</h3>
+            <p>ご注文ありがとうございます。<br>商品のお届けまでしばらくお待ちください。</p>
+        </div>
+    </div>
+
+    <!-- 広告 (ホーム) 画面 -->
+    <div class="ad-screen" id="ad-screen">
+        <video class="ad-video" src="assets/videos/promotion.mp4" autoplay loop muted playsinline></video>
+        <div class="ad-overlay">
+            <h1 class="ad-title">hamburger shop</h1>
+            <p class="ad-blink-text">タップして注文</p>
+            <p class="ad-copyright" id="ad-copyright-text"></p>
+        </div>
+    </div>
+</body>
+
+</html>
